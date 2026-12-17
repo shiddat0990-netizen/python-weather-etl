@@ -1,0 +1,4 @@
+pandas>=2.0
+requests>=2.31
+pyodbc>=5.0
+pytest>=8.0

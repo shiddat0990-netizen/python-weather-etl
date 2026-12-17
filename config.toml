@@ -1,0 +1,51 @@
+# Pipeline configuration
+
+[pipeline]
+# First date to load when a city has never been loaded before.
+default_start_date = "2023-01-01"
+# The archive API publishes data with a short delay; stop this many days before today.
+lag_days = 2
+# Raw API responses are kept here (the "landing zone" of the lake).
+raw_dir = "data/raw"
+
+[database]
+# "sqlserver" or "sqlite"
+target = "sqlserver"
+sqlserver_connection = "DRIVER={ODBC Driver 18 for SQL Server};SERVER=.;DATABASE=WeatherDW;Trusted_Connection=yes;TrustServerCertificate=yes"
+sqlite_path = "data/weather.db"
+
+[[cities]]
+name = "Tashkent"
+country = "Uzbekistan"
+latitude = 41.2995
+longitude = 69.2401
+
+[[cities]]
+name = "Samarkand"
+country = "Uzbekistan"
+latitude = 39.6542
+longitude = 66.9597
+
+[[cities]]
+name = "Bukhara"
+country = "Uzbekistan"
+latitude = 39.7681
+longitude = 64.4556
+
+[[cities]]
+name = "Almaty"
+country = "Kazakhstan"
+latitude = 43.2389
+longitude = 76.8897
+
+[[cities]]
+name = "Bishkek"
+country = "Kyrgyzstan"
+latitude = 42.8746
+longitude = 74.5698
+
+[[cities]]
+name = "Dushanbe"
+country = "Tajikistan"
+latitude = 38.5598
+longitude = 68.7870

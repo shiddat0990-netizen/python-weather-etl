@@ -1,0 +1,17 @@
+[project]
+name = "weather-etl"
+version = "1.0.0"
+description = "Incremental ETL pipeline: Open-Meteo weather API -> pandas -> SQL Server / SQLite"
+requires-python = ">=3.11"
+dependencies = [
+    "pandas>=2.0",
+    "requests>=2.31",
+    "pyodbc>=5.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
